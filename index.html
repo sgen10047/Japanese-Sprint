@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Japanese Sprint">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Japanese Sprint</title>
+<style>
+:root{--navy:#172b4d;--blue:#315c91;--paper:#f5f7fb;--ink:#17243a;--muted:#65738a;--line:#e1e7f0;--white:#fff;--green:#247a56;--red:#b43b45}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:white;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+header .eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75}h1{font-size:27px;margin:5px 0 3px}header p{margin:0;color:#d8e2f0;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 15px}
+.tab{border:1px solid var(--line);border-radius:12px;background:white;padding:11px 4px;color:var(--muted);font-weight:650;font-size:13px}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px;box-shadow:0 3px 12px #172b4d08}
+h2{font-size:20px;margin:0 0 9px}h3{font-size:16px;margin:0 0 7px}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#203d66,#416b9c);color:white;border:0}
+.hero .muted{color:#e1eaf5}.progress{height:9px;background:#e6ebf3;border-radius:99px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:#4a9b75;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#ffffff18;border-radius:12px;padding:10px}.stat strong{display:block;font-size:21px}.stat small{font-size:11px;opacity:.8}
+.btn{border:0;border-radius:12px;background:var(--navy);color:white;font-weight:700;padding:13px 15px;font-size:15px;width:100%;margin-top:9px}.btn.secondary{background:#eaf0f7;color:var(--navy)}.btn.light{background:white;color:var(--navy)}
+.jp{font-size:30px;font-weight:650;letter-spacing:1px}.romaji{font-size:17px;color:var(--blue);margin:5px 0}.meaning{font-size:17px;margin:8px 0}.pill{display:inline-block;border-radius:99px;background:#edf2f8;color:var(--blue);padding:5px 9px;font-size:12px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:13px;margin:8px 0;font-size:15px;color:var(--ink)}.choice.selected{border:2px solid var(--blue);background:#f1f6fc}.choice.correct{border:2px solid var(--green);background:#eff8f3}.choice.wrong{border:2px solid var(--red);background:#fff3f3}
+input[type=text]{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font-size:16px;margin:8px 0}
+.check{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--muted);backdrop-filter:blur(12px)}
+.hidden{display:none!important}.feedback{padding:11px;border-radius:11px;background:#eff4f9;margin-top:10px;font-size:14px;line-height:1.5}
+.kana{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.kana button{background:#f1f5fa;border:1px solid var(--line);border-radius:12px;padding:12px 2px;font-size:25px}.kana small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+@media(min-width:600px){main{padding:24px}.tab{font-size:14px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">84-day foundation · 30 minutes a day</div><h1>日本語 Sprint</h1><p>Your personal Japanese learning course</p></header>
+<main>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-page="home">Today</button><button class="tab" data-page="learn">Learn</button><button class="tab" data-page="practice">Practice</button><button class="tab" data-page="progress">Progress</button>
+</nav>
+<section id="home">
+<div class="card hero"><div class="row"><span class="pill">DAY <span id="dayNo">1</span> / 84</span><span id="streak">0-day streak</span></div><h2 style="margin-top:13px">Small daily practice. Real-world Japanese.</h2><p class="muted">Start from zero. Build speaking, listening, reading and writing together.</p><div class="progress"><span id="overallBar" style="width:0%"></span></div><div class="row"><small id="overallText">0 of 84 days completed</small><small>30 min target</small></div><div class="stats"><div class="stat"><strong id="minutes">0</strong><small>minutes logged</small></div><div class="stat"><strong id="lessons">0</strong><small>lessons completed</small></div><div class="stat"><strong id="words">0</strong><small>words reviewed</small></div></div></div>
+<div class="card"><div class="row"><h2>Today's lesson</h2><span class="pill">Beginner · 01</span></div><h3>Introducing yourself</h3><p class="muted">Greetings, your name, where you're from, basic sentence structure and your first five hiragana.</p><div class="progress"><span id="todayBar" style="width:0%"></span></div><small class="muted" id="todayCount">0 / 5 tasks completed</small><button class="btn" onclick="showPage('learn')">Continue lesson</button></div>
+<div class="card"><h3>Today's 30-minute plan</h3><div class="check"><input type="checkbox" data-task="0"><div><b>5 min · Vocabulary</b><div class="muted">Learn and recall today's useful phrases.</div></div></div><div class="check"><input type="checkbox" data-task="1"><div><b>8 min · Grammar</b><div class="muted">Build your first Japanese sentences.</div></div></div><div class="check"><input type="checkbox" data-task="2"><div><b>5 min · Writing</b><div class="muted">Read and write あ・い・う・え・お.</div></div></div><div class="check"><input type="checkbox" data-task="3"><div><b>5 min · Listening & shadowing</b><div class="muted">Listen, repeat and imitate.</div></div></div><div class="check"><input type="checkbox" data-task="4"><div><b>7 min · Active recall</b><div class="muted">Complete the quiz and speaking challenge.</div></div></div><button class="btn secondary" onclick="completeDay()">Mark today's study complete</button></div>
+</section>
+<section id="learn" class="hidden">
+<div class="card"><span class="pill">VOCABULARY · DAY 1</span><h2 style="margin-top:10px">Your first ten expressions</h2><p class="muted">Tap the speaker to hear Japanese pronunciation. Then say it aloud yourself.</p><div id="vocabList"></div></div>
+<div class="card"><span class="pill">GRAMMAR</span><h2 style="margin-top:8px">Your first sentence</h2><div class="jp">わたしはジャックです。</div><div class="romaji">Watashi wa Jakku desu.</div><div class="meaning">I am Jack.</div><p class="muted"><b>わたし</b> = I · <b>は</b> = topic marker (pronounced “wa” here) · <b>です</b> = polite sentence ending.</p><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><div class="jp">お名前は何ですか？</div><div class="romaji">Onamae wa nan desu ka?</div><div class="meaning">What is your name?</div><button class="btn secondary" onclick="speak('お名前は何ですか')">Hear question</button></div>
+<div class="card"><span class="pill">HIRAGANA · FIRST FIVE</span><h2 style="margin-top:8px">The Japanese vowel sounds</h2><div class="kana" id="kanaGrid"></div><p class="muted">Write each character five times. Cover the romanisation and test yourself in random order.</p></div>
+<div class="card"><h3>Shadowing practice</h3><p class="muted">Listen to each phrase, then repeat it immediately. Aim for even rhythm, not English-style stress.</p><div id="shadowList"></div></div>
+</section>
+<section id="practice" class="hidden">
+<div class="card"><span class="pill">ACTIVE RECALL</span><h2 style="margin-top:8px">Flashcard practice</h2><p class="muted">Try to recall the Japanese before revealing the answer.</p><div id="flashcard" style="text-align:center;padding:16px 0"><div class="muted" id="flashPrompt">Translate: Thank you</div><div class="jp hidden" id="flashAnswer">ありがとう</div><div class="romaji hidden" id="flashRomaji">Arigatou</div></div><button class="btn secondary" id="revealBtn" onclick="reveal()">Reveal answer</button><button class="btn" onclick="nextFlash()">Next card</button></div>
+<div class="card"><span class="pill">DAY 1 TEST</span><h2 style="margin-top:8px">Check your understanding</h2><div id="quiz"></div><button class="btn" onclick="gradeQuiz()">Mark answers</button><div id="quizResult"></div></div>
+<div class="card"><span class="pill">SPEAKING</span><h2 style="margin-top:8px">First conversation</h2><p class="muted">Use your phone's voice mode or practise aloud. Imagine meeting someone for the first time.</p><div class="feedback"><b>Other person:</b><br>こんにちは。はじめまして。お名前は何ですか？<br><i>Hello. Nice to meet you. What is your name?</i></div><p><b>Your turn:</b> Say hello, say your name, and say you are British.</p><button class="btn secondary" onclick="speak('こんにちは。はじめまして。お名前は何ですか')">Hear conversation prompt</button><p class="muted">Suggested response: はじめまして。わたしは [your name] です。イギリス人です。</p></div>
+</section>
+<section id="progress" class="hidden">
+<div class="card"><span class="pill">YOUR LEARNING RECORD</span><h2 style="margin-top:8px">Progress dashboard</h2><div class="stats" style="color:var(--ink)"><div class="stat" style="background:#f0f4f9"><strong id="pDays">0</strong><small>days completed</small></div><div class="stat" style="background:#f0f4f9"><strong id="pMinutes">0</strong><small>minutes studied</small></div><div class="stat" style="background:#f0f4f9"><strong id="pWords">0</strong><small>reviews</small></div></div><h3 style="margin-top:20px">Your course roadmap</h3><div id="roadmap"></div></div>
+<div class="card"><h3>Learning approach</h3><p class="muted">Daily retrieval practice, spaced revision, comprehensible listening, shadowing and active conversation. Your first 12 weeks build the foundation; fluency is a longer-term project.</p><button class="btn secondary" onclick="resetProgress()">Reset saved progress</button></div>
+</section>
+</main>
+<div class="bottom">Progress is saved on this device · 日本語を勉強しましょう</div>
+<script>
+const vocab=[
+["こんにちは","Konnichiwa","Hello / good afternoon"],["おはよう","Ohayou","Good morning"],["こんばんは","Konbanwa","Good evening"],["ありがとう","Arigatou","Thank you"],["はい","Hai","Yes"],["いいえ","Iie","No"],["すみません","Sumimasen","Excuse me / sorry"],["おねがいします","Onegaishimasu","Please"],["はじめまして","Hajimemashite","Nice to meet you"],["さようなら","Sayounara","Goodbye"]];
+const kana=[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]];
+const tasks=["Vocabulary","Grammar","Writing","Listening and shadowing","Active recall"];
+let data=JSON.parse(localStorage.getItem("jsprint")||'{"completed":[],"minutes":0,"reviews":0,"taskChecks":{},"quizDone":false}');
+function save(){localStorage.setItem("jsprint",JSON.stringify(data));renderStats()}
+function speak(t){if(!("speechSynthesis"in window)){alert("Audio playback is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.83;speechSynthesis.speak(u)}
+function showPage(p){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(p).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===p));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("vocabList").innerHTML=vocab.map(v=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><div class="jp" style="font-size:24px">${v[0]}</div><div class="romaji">${v[1]}</div><div class="muted">${v[2]}</div></div><button class="btn secondary" style="width:auto;margin:0" onclick="speak('${v[0]}')">▶ Listen</button></div>`).join("");
+document.getElementById("shadowList").innerHTML=[["はじめまして","Nice to meet you"],["わたしはイギリス人です","I am British"],["お名前は何ですか？","What is your name?"]].map(x=>`<div class="row" style="padding:9px 0"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><button class="btn secondary" style="width:auto;margin:0" onclick="speak('${x[0]}')">▶</button></div>`).join("");
+document.getElementById("kanaGrid").innerHTML=kana.map(k=>`<button onclick="speak('${k[0]}')">${k[0]}<small>${k[1]}</small></button>`).join("");
+let flash=0, revealed=false;
+const flashData=[["Thank you","ありがとう","Arigatou"],["Hello","こんにちは","Konnichiwa"],["Nice to meet you","はじめまして","Hajimemashite"],["Yes","はい","Hai"],["Excuse me / sorry","すみません","Sumimasen"]];
+function renderFlash(){let f=flashData[flash];document.getElementById("flashPrompt").textContent="Translate: "+f[0];document.getElementById("flashAnswer").textContent=f[1];document.getElementById("flashRomaji").textContent=f[2];document.getElementById("flashAnswer").classList.toggle("hidden",!revealed);document.getElementById("flashRomaji").classList.toggle("hidden",!revealed);document.getElementById("revealBtn").textContent=revealed?"Answer revealed":"Reveal answer"}
+function reveal(){revealed=true;renderFlash();data.reviews++;save()}
+function nextFlash(){flash=(flash+1)%flashData.length;revealed=false;renderFlash()}
+renderFlash();
+const qs=[["What does ありがとう mean?",["Hello","Thank you","Goodbye"],1],["Which character makes the sound 'a'?",["い","う","あ"],2],["What does は do in わたしは?",["Marks the topic","Means goodbye","Means yes"],0],["How do you say 'nice to meet you'?",["さようなら","はじめまして","おはよう"],1],["What does すみません mean?",["Excuse me / sorry","Thank you","Good morning"],0]];
+document.getElementById("quiz").innerHTML=qs.map((q,i)=>`<div style="margin:15px 0"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="choice" data-q="${i}" data-a="${j}" onclick="pick(${i},${j},this)">${o}</button>`).join("")}</div>`).join("");
+let picks={};function pick(q,a,el){picks[q]=a;document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.remove("selected"));el.classList.add("selected")}
+function gradeQuiz(){let n=qs.filter((q,i)=>picks[i]===q[2]).length;document.getElementById("quizResult").innerHTML=`<div class="feedback"><b>Your score: ${n}/${qs.length}</b><br>${n>=4?"Strong start. Keep going.":"Review the lesson and try again."}</div>`;qs.forEach((q,i)=>document.querySelectorAll(`[data-q="${i}"]`).forEach(b=>{if(+b.dataset.a===q[2])b.classList.add("correct");else if(picks[i]===+b.dataset.a)b.classList.add("wrong")}));data.quizDone=n>=4;save()}
+document.querySelectorAll("[data-task]").forEach(c=>{c.checked=!!data.taskChecks[c.dataset.task];c.addEventListener("change",()=>{data.taskChecks[c.dataset.task]=c.checked;save();renderTasks()})});
+function renderTasks(){let n=Object.values(data.taskChecks).filter(Boolean).length;document.getElementById("todayBar").style.width=(n*20)+"%";document.getElementById("todayCount").textContent=n+" / 5 tasks completed"}
+function completeDay(){if(!data.completed.includes("day1"))data.completed.push("day1");data.minutes=Math.max(data.minutes,30);save();alert("Day 1 completed. Excellent work — come back tomorrow for Day 2.");}
+function renderStats(){let d=data.completed.length;document.getElementById("dayNo").textContent=Math.min(84,d+1);document.getElementById("streak").textContent=d+" day"+(d===1?"":"s")+" completed";document.getElementById("minutes").textContent=data.minutes;document.getElementById("lessons").textContent=d;document.getElementById("words").textContent=data.reviews;document.getElementById("overallBar").style.width=(d/84*100)+"%";document.getElementById("overallText").textContent=d+" of 84 days completed";document.getElementById("pDays").textContent=d;document.getElementById("pMinutes").textContent=data.minutes;document.getElementById("pWords").textContent=data.reviews;document.getElementById("roadmap").innerHTML=[["Weeks 1–2","Sounds, hiragana, introductions and core sentence patterns"],["Weeks 3–4","Food, shopping, directions, transport and everyday verbs"],["Weeks 5–6","Past and future, hobbies, work and follow-up questions"],["Weeks 7–8","Listening fluency, natural responses and pronunciation"],["Weeks 9–10","Opinions, experiences, plans and comparisons"],["Weeks 11–12","Longer conversations and practical immersion simulations"]].map((x,i)=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>${x[0]}</b><div class="muted">${x[1]}</div></div>`).join("")}
+function resetProgress(){if(confirm("Reset all saved Japanese Sprint progress on this device?")){localStorage.removeItem("jsprint");location.reload()}}
+renderStats();renderTasks();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script>
+</body></html>
